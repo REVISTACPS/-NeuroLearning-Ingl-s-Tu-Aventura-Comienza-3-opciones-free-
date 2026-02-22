@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fun Page - Cursos de Inglés</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #121212;
+    color: white;
+}
+.header-container {
+    margin-top: 50px;
+    width: 100%;
+}
+header {
+    background-image: url('https://i.ibb.co/cXqxgT8/CLASE-MUESTRA-1.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    border-radius: 10px;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0,0,0,0.3);
+    border-radius: 10px;
+}
+header h1 {
+    position: relative;
+    margin: 0;
+    font-size: 2.5em;
+}
+
+.neuro-container {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    max-width: 500px;
+    margin: 30px auto;
+}
+.neuro-container h2 {
+    text-align: center;
+    color: #3b82f6;
+}
+.neuro-card {
+    background: #111827;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+.neuro-button {
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 8px;
+    transition: 0.3s;
+}
+.activity-button { background:#f44336; color:white; }
+.activity-button.completed { background:#28a745; }
+.dashboard-button { background:#9b00ff; color:white; margin-top:15px; }
+.dashboard-button.active { background:#3b82f6; }
+
+.settings-icon {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    font-size: 24px;
+    color: #00f;
+    opacity: 0.6;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+}
+.course {
+    background-color: #1e1e1e;
+    border-radius: 10px;
+    padding: 20px;
+}
+.course img {
+    width: 100%;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="header-container">
+<header>
+<h1>🧠 NeuroLearning Inglés – Tu Aventura Comienza</h1>
+</header>
+</div>
+
+<div class="neuro-container">
+<h2>🧠 NeuroLearning</h2>
+
+<div class="neuro-card">
+Nivel: <span id="nivel">1</span><br>
+⭐ XP Total: <span id="xp">0</span><br>
+🔥 Entrenamientos: <span id="entrenamientos">0</span>
+</div>
+
+<div class="neuro-card">
+<strong>🎯 Actividades</strong><br>
+<button class="neuro-button activity-button" id="videoBtn" onclick="completar('video')">🎬 Micro-Video</button>
+<button class="neuro-button activity-button" id="retoBtn" onclick="completar('reto')">🎮 Reto Rápido</button>
+<button class="neuro-button activity-button" id="cancionBtn" onclick="completar('cancion')">🎵 Canción Activa</button>
+</div>
+
+<button class="neuro-button dashboard-button" id="dashboardBtn" onclick="irDashboard()">Ir al Dashboard Principal</button>
+</div>
+
+<i class="fas fa-cog settings-icon" onclick="reinicio()"></i>
+
+<div class="container">
+<div class="course">
+<img src="https://i.ibb.co/QHwtQLJ/GRAMAR-25.png">
+<h2>🚀 ¿Listo para desbloquear tu versión NeuroElite?</h2>
+<p>✨ Dentro encontrarás:</p>
+
+<ul>
+<li>🎵 Ritmos que activan tu memoria</li>
+<li>🎬 Micro-videos que reprograman tu inglés</li>
+<li>🧠 Apuntes inteligentes (no aburridos)</li>
+<li>🎮 Retos que entrenan tu cerebro</li>
+<li>🏆 Desafío final solo para mentes valientes</li>
+</ul>
+
+<p><strong>👉 Solo los que completan todo desbloquean el nivel superior.</strong></p>
+</div>
+</div>
+
+<script>
+
+// URLs de actividades
+const urls = {
+  video:"https://revistacps.github.io/Video-megan-1/",
+  reto:"https://revistacps.github.io/Reto-rapido-1/",
+  cancion:"https://revistacps.github.io/Melodia-Titanium/"
+};
+
+let progreso = JSON.parse(localStorage.getItem("progreso")) || {
+    video:false,
+    reto:false,
+    cancion:false,
+    nivel:1,
+    xp:0,
+    entrenamientos:0
+};
+
+// Función para completar actividad y redirigir
+function completar(tipo){
+
+    if(!progreso[tipo]){
+        progreso[tipo] = true;
+        progreso.xp += 5;
+        progreso.entrenamientos += 1;
+
+        document.getElementById(tipo+'Btn').classList.add('completed');
+        actualizarStats();
+
+        localStorage.setItem("progreso", JSON.stringify(progreso));
+    }
+
+    // Espera 400ms y redirige a la actividad
+    setTimeout(() => {
+        window.location.href = urls[tipo];
+    }, 400);
+}
+
+// Actualiza estadísticas
+function actualizarStats(){
+    document.getElementById('nivel').innerText = progreso.nivel;
+    document.getElementById('xp').innerText = progreso.xp;
+    document.getElementById('entrenamientos').innerText = progreso.entrenamientos;
+
+    if(progreso.video && progreso.reto && progreso.cancion){
+        document.getElementById('dashboardBtn').classList.add('active');
+    }
+}
+
+// Botón dashboard
+function irDashboard(){
+    if(progreso.video && progreso.reto && progreso.cancion){
+        window.location.href='https://ds182.github.io/menucps/';
+    } else {
+        alert("Debes completar todas las actividades primero!");
+    }
+}
+
+function reinicio(){
+    let clave = prompt("Ingresa la clave de reinicio:");
+    
+    if(clave === "5524"){
+
+        // Reinicia objeto completo
+        progreso = {
+            video:false,
+            reto:false,
+            cancion:false,
+            nivel:1,
+            xp:0,
+            entrenamientos:0
+        };
+
+        // Guarda en localStorage
+        localStorage.setItem("progreso", JSON.stringify(progreso));
+
+        // Quita estados visuales
+        document.getElementById('videoBtn').classList.remove('completed');
+        document.getElementById('retoBtn').classList.remove('completed');
+        document.getElementById('cancionBtn').classList.remove('completed');
+        document.getElementById('dashboardBtn').classList.remove('active');
+
+        // Actualiza números en pantalla inmediatamente
+        actualizarStats();
+
+        alert("Progreso reiniciado correctamente ✅");
+    }
+}
+
+// Inicializa
+window.onload = function(){
+    actualizarStats();
+    if(progreso.video) document.getElementById('videoBtn').classList.add('completed');
+    if(progreso.reto) document.getElementById('retoBtn').classList.add('completed');
+    if(progreso.cancion) document.getElementById('cancionBtn').classList.add('completed');
+};
+
+</script>
+
+</body>
+</html>
